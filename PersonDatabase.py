@@ -35,7 +35,8 @@ class PersonDatabase:
 
     def remove_person(self, r_surname, r_name):
         person_to_remove = self.find_person(r_surname, r_name)
-        del self.person_dict[person_to_remove.name]
+        if person_to_remove:
+            del self.person_dict[person_to_remove.name]
 
     def save(self, file):
         with open(file, 'w', newline='') as csvfile:
